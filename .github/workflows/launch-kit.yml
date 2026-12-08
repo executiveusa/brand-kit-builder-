@@ -1,0 +1,34 @@
+name: Launch kit
+
+on:
+  pull_request:
+    paths:
+      - 'kits/launch-kit/**'
+      - '.github/workflows/launch-kit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install system libraries and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2 fonts-dejavu-core
+          python -m pip install -r kits/launch-kit/requirements.txt
+      - name: Build the example kit
+        run: python kits/launch-kit/build_launch_kit.py kits/launch-kit/example/brand.json kits/launch-kit/example/layers.json /tmp/kit
+      - name: Check it
+        run: |
+          python kits/launch-kit/check_kit.py /tmp/kit kits/launch-kit/example/brand.json
+          head -1 /tmp/kit/kit-check.md | grep -q '^hold: files pass' || { echo "unapproved fixture must read hold"; exit 1; }
+      - name: A raster master must fail the check
+        run: |
+          sed -i 's#<title>#<image href="logo.png"/><title>#' /tmp/kit/01_logo-primary/svg/demo-primary-black.svg
+          if python kits/launch-kit/check_kit.py /tmp/kit kits/launch-kit/example/brand.json; then echo "checker missed a raster master"; exit 1; fi

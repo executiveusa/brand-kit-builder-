@@ -1,0 +1,13 @@
+{
+  "note": "Demo fixture for testing the generator, not a design. Filled paths only.",
+  "canvas": [-60, -20, 400, 140],
+  "roles": {
+    "mark_main": "M-40 40 A40 40 0 1 0 40 40 A40 40 0 1 0 -40 40 Z",
+    "mark_accent": "M10 -8 H34 V16 H10 Z",
+    "wordmark": "M60 10 H85 A30 30 0 0 1 85 70 H60 Z M72 22 V58 H85 A18 18 0 0 0 85 22 Z M125 10 H165 V22 H137 V34 H160 V46 H137 V58 H165 V70 H125 Z M175 70 V10 H188 L205 40 L222 10 H235 V70 H223 V32 L205 62 L187 32 V70 Z M245 40 A30 30 0 1 0 305 40 A30 30 0 1 0 245 40 Z M257 40 A18 18 0 1 1 293 40 A18 18 0 1 1 257 40 Z"
+  },
+  "groups": {
+    "mark": ["mark_main", "mark_accent"],
+    "wordmark": ["wordmark"]
+  }
+}

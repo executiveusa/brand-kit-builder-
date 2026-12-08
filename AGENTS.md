@@ -3,6 +3,8 @@
 This repository is the **design office** for The Pauli Effect. It turns briefs and source material into governed brand intelligence, design systems, visual assets, campaigns, product mockups, and delivery packages.
 
 ## Cold start — mandatory
+Exception: an agent running stage 05 of the vibe design workflow in executiveusa/vibe-engineering goes straight to `kits/launch-kit/README.md`; that run's own stages stand in for the studio cold start and the studio's numbered gates. The Laws below still apply, and a new brand still runs `CREATIVE_DIRECTION.md` in full.
+
 1. Read `CONTEXT.md`.
 2. Read `studio/CONTEXT.md`.
 3. Read `studio/_system/contracts/ICM.md`.
@@ -24,6 +26,7 @@ This repository is the **design office** for The Pauli Effect. It turns briefs a
 | Pre-validation design review | `studio/_system/skills/design-guardian/SKILL.md` |
 | Independent review / proof | project `30_validate/` + `studio/_system/guardians/GUARDIANS.md` + `gauntlet` + `design-proof` |
 | Brand book / social / asset pack / handoff | project `40_deliver/` + `design-delivery` |
+| Launch kit: vector logo files, icons, social and Meta/Google ad cards, with its checker | `kits/launch-kit/README.md` |
 | Publishing / productization | project `50_publish/` + `studio/_shared/publish/PAULIS_PLACE.md` |
 | Factory roles | `studio/_system/contracts/FACTORY.md` |
 | Model routing | `studio/_system/routing/AUTO_ROUTER.md` |
