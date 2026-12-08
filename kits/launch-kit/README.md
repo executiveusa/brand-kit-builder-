@@ -6,7 +6,7 @@ It is the generator behind stage 05 of the Vibe design workflow in executiveusa/
 
 ## The master logo rule
 
-The master logo is vector: filled shapes only (paths, or rect, circle, ellipse and polygon), no embedded raster image, no live text, no strokes. A raster image is never the master. When only a small raster logo exists, redraw it as paths in `layers.json` and mark the kit a redraw that needs the client's approval. `check_kit.py` fails any master SVG that breaks this rule.
+The master logo is vector: filled shapes only (paths, or rect, circle, ellipse and polygon), no embedded raster image, no live text, no strokes. A raster image is never the master. When only a small raster logo exists, redraw it as paths in `layers.json` and mark the kit a redraw that needs the brand owner's approval (the client, for client work). `check_kit.py` fails any master SVG that breaks this rule.
 
 ## Where it runs, who approves, what comes next
 
