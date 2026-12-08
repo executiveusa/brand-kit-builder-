@@ -2,7 +2,7 @@
 
 One command turns a vector logo and a brand config into everything a product needs to launch: logo files, web and app icons, colour and type files, social images, Meta and Google ad cards, a short guide and a contact sheet. A second command checks it.
 
-It is the generator behind stage 05 of the Vibe design workflow in executiveusa/vibe-engineering (`skills/workflows/w5-web-design/_shared/brand-kit.md` says when the stage uses it; this README is the one home for the files, sizes and the master logo rule). In this studio it packages approved design truth for `40_deliver/` (see `studio/_system/skills/design-delivery/SKILL.md`).
+It is the generator behind stage 05 of the Vibe design workflow in executiveusa/vibe-engineering (`skills/workflows/w5-web-design/_shared/brand-kit.md` says when the stage uses it; this README is the one home for the files and sizes; the master logo rule is repeated in both repositories on purpose so each stands alone). In this studio it packages approved design truth for `40_deliver/` (see `studio/_system/skills/design-delivery/SKILL.md`).
 
 ## The master logo rule
 
@@ -14,7 +14,7 @@ The master logo is vector: filled paths only, no embedded raster image, no live 
 | --- | --- | --- |
 | Inputs | `{run}/05_brand-kit/brand.json` and `{run}/05_brand-kit/layers.json` | `studio/projects/<tenant>/<project>/40_deliver/launch-kit/brand.json` and `layers.json`, once gate G4 has passed |
 | `OUT_DIR` | `{run}/05_brand-kit/kit/` | `studio/projects/<tenant>/<project>/40_deliver/launch-kit/kit/` |
-| Who approves the logo | The owner of the brand, recorded in `logo_source.approved_by` | The client, recorded in `logo_source.approved_by` |
+| Who approves the logo | The brand's owner (the client, for client work), recorded in `logo_source.approved_by` | The client, recorded in `logo_source.approved_by` |
 | Next step | W5 stage 06 finishes the ad cards inside the build | `50_publish` packages the kit for the client |
 
 The builder never approves its own kit: `check_kit.py` checks the files, and a person approves the logo.
@@ -25,7 +25,7 @@ When the only logo is a raster file (a PNG, a JPG or a screenshot):
 
 1. Trace it into filled paths, one path per colour role, in `layers.json`. Keep the source file and the trace side by side for comparison.
 2. Set `logo_source` in `brand.json` to `{"kind": "redraw", "note": "<what it was redrawn from>"}` and leave `approved_by` out.
-3. Build and check the kit. The check passes on files but notes that the logo is not yet approved, and the kit may not be used until the client has compared the redraw with the original and `approved_by` names them.
+3. Build and check the kit. The check passes on files but notes that the logo is not yet approved, and the kit may not be used until the brand's owner has compared the redraw with the original and `approved_by` names them.
 
 A logo drawn new for this brand uses `"kind": "original"`.
 
@@ -37,7 +37,7 @@ python3 kits/launch-kit/build_launch_kit.py brand.json layers.json OUT_DIR
 python3 kits/launch-kit/check_kit.py OUT_DIR brand.json
 ```
 
-Python 3.10 or newer. `check_kit.py` writes `OUT_DIR/kit-check.md`; its first line is `pass` or `fail: <reasons>`. Try it on the fixture in `example/` (a test shape, not a design).
+Python 3.10 or newer. Try it on the fixture in `example/` (a test shape, not a design).
 
 ## Inputs
 
@@ -64,3 +64,7 @@ The ad cards are plain starting templates: brand colour, logo, headline and call
 ## Origin
 
 Generalized from the MACS Digital Media kit builder written on 2026-12-08, with the client-specific guide pages removed and the launch pack and checker added.
+
+## Check
+
+`check_kit.py OUT_DIR brand.json` writes `OUT_DIR/kit-check.md`. Its first line is `pass` or `fail: <reasons>`; it also records the time, this repository's commit and short hashes of `brand.json` and the `layers.json` beside it. It fails when a master SVG holds anything but filled paths, a required file is missing or the wrong size, a contrast pair is under 4.5:1, a typeface has no licence or source, or `logo_source` is missing. A `pass` is stale when either input no longer matches its recorded hash: run the check again. A `pass` covers the files only. For a redraw without `approved_by` the first line reads `pass: files only; the logo is a redraw nobody has approved yet`, and the kit may not be used.
