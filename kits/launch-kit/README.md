@@ -39,7 +39,7 @@ python3 kits/launch-kit/build_launch_kit.py brand.json layers.json OUT_DIR
 python3 kits/launch-kit/check_kit.py OUT_DIR brand.json
 ```
 
-Python 3.10 or newer. Try it on the fixture in `example/` (a test shape, not a design). Its `logo_source` has no `approved_by`, so its check reads `hold:`; never copy an approval from anywhere.
+Python 3.10 or newer, and the system Cairo library that cairosvg needs (for example `sudo apt-get install -y libcairo2` on Debian or Ubuntu, `brew install cairo` on macOS). Try it on the fixture in `example/` (a test shape, not a design). Its `logo_source` has no `approved_by`, so its check reads `hold:`; never copy an approval from anywhere.
 
 ## Inputs
 
