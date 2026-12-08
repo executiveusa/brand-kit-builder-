@@ -44,7 +44,7 @@ Python 3.10 or newer. Try it on the fixture in `example/` (a test shape, not a d
 ## Inputs
 
 - `layers.json`: `roles` (one filled path string per colour role), `groups` (for example `mark`, `wordmark`, `tagline`, each a list of roles) and an optional `canvas` box that contains every path.
-- `brand.json`: `brand`, `slug`, `colors` (key, name, hex, role), `contrast_pairs` (text and background hex pairs), `variants` (fill per role and a preview background), `lockups` (`primary`, `wordmark` and `icon` are required; `horizontal` is optional), `app_icon`, `fonts` (role, family, weights, licence, source) and `launch` (headline, call to action, card variant, logo variant, font family). `logo_source` (`kind` is `original` or `redraw`, plus `note` and `approved_by`). See `example/brand.json`.
+- `brand.json`: `brand`, `slug`, `colors` (key, name, hex, role), `contrast_pairs` (text and background hex pairs), `variants` (fill per role and a preview background; the keys `fullcolor-on-light`, `fullcolor-on-dark`, `black` and `white` are required), `png_widths` (optional; default 512, 1024, 2048 and 4096), `lockups` (`primary`, `wordmark` and `icon` are required; `horizontal` is optional), `app_icon`, `fonts` (role, family, weights, licence, source) and `launch` (headline, call to action, card variant, logo variant, font family). `logo_source` (`kind` is `original` or `redraw`, plus `note` and `approved_by`). See `example/brand.json`.
 
 ## Outputs
 
