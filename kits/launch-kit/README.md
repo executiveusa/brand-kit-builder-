@@ -2,11 +2,32 @@
 
 One command turns a vector logo and a brand config into everything a product needs to launch: logo files, web and app icons, colour and type files, social images, Meta and Google ad cards, a short guide and a contact sheet. A second command checks it.
 
-It is the generator behind stage 05 of the Vibe design workflow in executiveusa/vibe-engineering (`skills/workflows/w5-web-design/_shared/brand-kit.md` holds the contract). In this studio it packages approved design truth for `40_deliver/` (see `studio/_system/skills/design-delivery/SKILL.md`).
+It is the generator behind stage 05 of the Vibe design workflow in executiveusa/vibe-engineering (`skills/workflows/w5-web-design/_shared/brand-kit.md` says when the stage uses it; this README is the one home for the files, sizes and the master logo rule). In this studio it packages approved design truth for `40_deliver/` (see `studio/_system/skills/design-delivery/SKILL.md`).
 
 ## The master logo rule
 
 The master logo is vector: filled paths only, no embedded raster image, no live text, no strokes. A raster image is never the master. When only a small raster logo exists, redraw it as paths in `layers.json` and mark the kit a redraw that needs the client's approval. `check_kit.py` fails any master SVG that breaks this rule.
+
+## Where it runs, who approves, what comes next
+
+| | In a vibe-engineering W5 run | In this studio |
+| --- | --- | --- |
+| Inputs | `{run}/05_brand-kit/brand.json` and `{run}/05_brand-kit/layers.json` | `studio/projects/<tenant>/<project>/40_deliver/launch-kit/brand.json` and `layers.json`, once gate G4 has passed |
+| `OUT_DIR` | `{run}/05_brand-kit/kit/` | `studio/projects/<tenant>/<project>/40_deliver/launch-kit/kit/` |
+| Who approves the logo | The owner of the brand, recorded in `logo_source.approved_by` | The client, recorded in `logo_source.approved_by` |
+| Next step | W5 stage 06 finishes the ad cards inside the build | `50_publish` packages the kit for the client |
+
+The builder never approves its own kit: `check_kit.py` checks the files, and a person approves the logo.
+
+## Redrawing a raster logo
+
+When the only logo is a raster file (a PNG, a JPG or a screenshot):
+
+1. Trace it into filled paths, one path per colour role, in `layers.json`. Keep the source file and the trace side by side for comparison.
+2. Set `logo_source` in `brand.json` to `{"kind": "redraw", "note": "<what it was redrawn from>"}` and leave `approved_by` out.
+3. Build and check the kit. The check passes on files but notes that the logo is not yet approved, and the kit may not be used until the client has compared the redraw with the original and `approved_by` names them.
+
+A logo drawn new for this brand uses `"kind": "original"`.
 
 ## Run it
 
@@ -21,7 +42,7 @@ Python 3.10 or newer. `check_kit.py` writes `OUT_DIR/kit-check.md`; its first li
 ## Inputs
 
 - `layers.json`: `roles` (one filled path string per colour role), `groups` (for example `mark`, `wordmark`, `tagline`, each a list of roles) and an optional `canvas` box that contains every path.
-- `brand.json`: `brand`, `slug`, `colors` (key, name, hex, role), `contrast_pairs` (text and background hex pairs), `variants` (fill per role and a preview background), `lockups` (`primary`, `wordmark` and `icon` are required; `horizontal` is optional), `app_icon`, `fonts` (role, family, weights, licence, source) and `launch` (headline, call to action, card variant, logo variant, font family). See `example/brand.json`.
+- `brand.json`: `brand`, `slug`, `colors` (key, name, hex, role), `contrast_pairs` (text and background hex pairs), `variants` (fill per role and a preview background), `lockups` (`primary`, `wordmark` and `icon` are required; `horizontal` is optional), `app_icon`, `fonts` (role, family, weights, licence, source) and `launch` (headline, call to action, card variant, logo variant, font family). `logo_source` (`kind` is `original` or `redraw`, plus `note` and `approved_by`). See `example/brand.json`.
 
 ## Outputs
 

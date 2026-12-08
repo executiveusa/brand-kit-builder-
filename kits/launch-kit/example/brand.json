@@ -5,30 +5,144 @@
   "version": "0.1-fixture",
   "date": "2026-12-08",
   "status": "Test fixture for the launch-kit generator. Not a client brand.",
-  "notes": ["Replace layers.json with the client's vector master and this file with their brand config."],
-  "colors": [
-    { "key": "ink", "name": "Ink", "hex": "#14171A", "role": "Text and dark backgrounds" },
-    { "key": "paper", "name": "Paper", "hex": "#FFFFFF", "role": "Light backgrounds" },
-    { "key": "signal", "name": "Signal", "hex": "#B83C0A", "role": "Mark accent and primary buttons" },
-    { "key": "stone", "name": "Stone", "hex": "#5C6670", "role": "Mark body" }
+  "notes": [
+    "Replace layers.json with the client's vector master and this file with their brand config."
   ],
-  "contrast_pairs": [["#14171A", "#FFFFFF"], ["#FFFFFF", "#14171A"], ["#FFFFFF", "#B83C0A"]],
+  "logo_source": {
+    "kind": "original",
+    "note": "Fixture shapes drawn for this test.",
+    "approved_by": "fixture, not a client"
+  },
+  "colors": [
+    {
+      "key": "ink",
+      "name": "Ink",
+      "hex": "#14171A",
+      "role": "Text and dark backgrounds"
+    },
+    {
+      "key": "paper",
+      "name": "Paper",
+      "hex": "#FFFFFF",
+      "role": "Light backgrounds"
+    },
+    {
+      "key": "signal",
+      "name": "Signal",
+      "hex": "#B83C0A",
+      "role": "Mark accent and primary buttons"
+    },
+    {
+      "key": "stone",
+      "name": "Stone",
+      "hex": "#5C6670",
+      "role": "Mark body"
+    }
+  ],
+  "contrast_pairs": [
+    [
+      "#14171A",
+      "#FFFFFF"
+    ],
+    [
+      "#FFFFFF",
+      "#14171A"
+    ],
+    [
+      "#FFFFFF",
+      "#B83C0A"
+    ]
+  ],
   "variants": {
-    "fullcolor-on-light": { "label": "Full colour, for light backgrounds", "preview_bg": "#FFFFFF", "text": "#14171A", "fill": { "mark_main": "#5C6670", "mark_accent": "#B83C0A", "wordmark": "#14171A" } },
-    "fullcolor-on-dark": { "label": "Full colour, for dark backgrounds", "preview_bg": "#14171A", "text": "#FFFFFF", "fill": { "mark_main": "#B8C0C8", "mark_accent": "#B83C0A", "wordmark": "#FFFFFF" } },
-    "black": { "label": "One colour, black", "preview_bg": "#FFFFFF", "text": "#000000", "fill": { "mark_main": "#000000", "mark_accent": "#000000", "wordmark": "#000000" } },
-    "white": { "label": "One colour, white", "preview_bg": "#14171A", "text": "#FFFFFF", "fill": { "mark_main": "#FFFFFF", "mark_accent": "#FFFFFF", "wordmark": "#FFFFFF" } }
+    "fullcolor-on-light": {
+      "label": "Full colour, for light backgrounds",
+      "preview_bg": "#FFFFFF",
+      "text": "#14171A",
+      "fill": {
+        "mark_main": "#5C6670",
+        "mark_accent": "#B83C0A",
+        "wordmark": "#14171A"
+      }
+    },
+    "fullcolor-on-dark": {
+      "label": "Full colour, for dark backgrounds",
+      "preview_bg": "#14171A",
+      "text": "#FFFFFF",
+      "fill": {
+        "mark_main": "#B8C0C8",
+        "mark_accent": "#B83C0A",
+        "wordmark": "#FFFFFF"
+      }
+    },
+    "black": {
+      "label": "One colour, black",
+      "preview_bg": "#FFFFFF",
+      "text": "#000000",
+      "fill": {
+        "mark_main": "#000000",
+        "mark_accent": "#000000",
+        "wordmark": "#000000"
+      }
+    },
+    "white": {
+      "label": "One colour, white",
+      "preview_bg": "#14171A",
+      "text": "#FFFFFF",
+      "fill": {
+        "mark_main": "#FFFFFF",
+        "mark_accent": "#FFFFFF",
+        "wordmark": "#FFFFFF"
+      }
+    }
   },
   "lockups": {
-    "primary": { "label": "Primary logo", "groups": ["mark", "wordmark"] },
-    "wordmark": { "label": "Wordmark", "groups": ["wordmark"] },
-    "icon": { "label": "Icon", "groups": ["mark"] },
-    "horizontal": { "label": "Horizontal logo", "groups": ["mark", "wordmark"], "layout": "horizontal" }
+    "primary": {
+      "label": "Primary logo",
+      "groups": [
+        "mark",
+        "wordmark"
+      ]
+    },
+    "wordmark": {
+      "label": "Wordmark",
+      "groups": [
+        "wordmark"
+      ]
+    },
+    "icon": {
+      "label": "Icon",
+      "groups": [
+        "mark"
+      ]
+    },
+    "horizontal": {
+      "label": "Horizontal logo",
+      "groups": [
+        "mark",
+        "wordmark"
+      ],
+      "layout": "horizontal"
+    }
   },
-  "png_widths": [512, 1024, 2048, 4096],
-  "app_icon": { "background": "#14171A", "group": "mark", "fill_variant": "fullcolor-on-dark" },
+  "png_widths": [
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "app_icon": {
+    "background": "#14171A",
+    "group": "mark",
+    "fill_variant": "fullcolor-on-dark"
+  },
   "fonts": [
-    { "role": "Headings and body", "family": "DejaVu Sans", "weights": "400, 700", "licence": "DejaVu Fonts licence (free to use and redistribute)", "source": "https://dejavu-fonts.github.io/" }
+    {
+      "role": "Headings and body",
+      "family": "DejaVu Sans",
+      "weights": "400, 700",
+      "licence": "DejaVu Fonts licence (free to use and redistribute)",
+      "source": "https://dejavu-fonts.github.io/"
+    }
   ],
   "launch": {
     "headline": "Fixture headline: replace with the approved copy",

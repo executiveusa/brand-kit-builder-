@@ -5,7 +5,9 @@
 Fails when:
   - any master logo SVG (NN_logo-*/svg/*.svg) holds anything but filled vector shapes:
     an <image>, <text>, <use>, <foreignObject>, an embedded data: URI, or a stroke;
-  - a required file is missing, or a PNG is not its required size;
+  - a required file is missing (every lockup in every colour variant as SVG, PDF and PNG at
+    each png_widths, plus icons, colour, type, social and ad files), or a PNG is the wrong size;
+  - brand.json does not say whether the logo is the client's original or a redraw;
   - a contrast pair in brand.json is below 4.5:1;
   - a typeface in brand.json has no licence or no source.
 The first line of kit-check.md is `pass` or `fail: <reasons>`. Exit code 0 or 1.
@@ -59,10 +61,25 @@ REQUIRED = {
 for lk in ('primary', 'wordmark', 'icon'):
     if lk not in cfg['lockups']:
         fails.append(f'brand.json has no "{lk}" lockup')
+for vn in ('fullcolor-on-light', 'fullcolor-on-dark', 'black', 'white'):
+    if vn not in cfg['variants']:
+        fails.append(f'brand.json has no "{vn}" colour variant')
+LOGO_DIRS = {'primary': '01_logo-primary', 'wordmark': '02_logo-wordmark', 'icon': '03_logo-icon', 'horizontal': '04_logo-horizontal'}
+for lk in cfg['lockups']:
+    d = LOGO_DIRS.get(lk, lk)
+    for vn in cfg['variants']:
+        base = f'{slug}-{lk}-{vn}'
+        REQUIRED[f'{d}/svg/{base}.svg'] = None
+        REQUIRED[f'{d}/pdf/{base}.pdf'] = None
+        for pw in cfg.get('png_widths', [512, 1024, 2048, 4096]):
+            REQUIRED[f'{d}/png/{base}-{pw}w.png'] = ('width', pw)
 for rel, size in REQUIRED.items():
     p = os.path.join(KIT, rel)
     if not os.path.exists(p):
         fails.append(f'missing {rel}')
+    elif size and size[0] == 'width':
+        if Image.open(p).size[0] != size[1]:
+            fails.append(f'{rel} is {Image.open(p).size[0]}px wide, needs {size[1]}')
     elif size and Image.open(p).size != size:
         fails.append(f'{rel} is {Image.open(p).size}, needs {size}')
 notes.append(f'{len(REQUIRED)} required files checked')
@@ -78,7 +95,16 @@ for a, b in cfg.get('contrast_pairs', []):
 if not cfg.get('contrast_pairs'):
     fails.append('brand.json lists no contrast_pairs')
 
-# 4. type licences
+# 4. where the logo came from
+src = cfg.get('logo_source') or {}
+if src.get('kind') not in ('original', 'redraw'):
+    fails.append('brand.json logo_source.kind must be "original" or "redraw"')
+elif src['kind'] == 'redraw' and not src.get('approved_by'):
+    notes.append('logo is a redraw and is NOT yet approved by the client: it may not be used until it is')
+else:
+    notes.append(f'logo source: {src["kind"]}' + (f', approved by {src["approved_by"]}' if src.get('approved_by') else ''))
+
+# 5. type licences
 for f_ in cfg.get('fonts', []):
     if not f_.get('licence') or not f_.get('source'):
         fails.append(f'typeface {f_.get("family", "?")} has no licence or source')
