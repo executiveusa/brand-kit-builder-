@@ -6,7 +6,7 @@ It is the generator behind stage 05 of the Vibe design workflow in executiveusa/
 
 ## The master logo rule
 
-The master logo is vector: filled paths only, no embedded raster image, no live text, no strokes. A raster image is never the master. When only a small raster logo exists, redraw it as paths in `layers.json` and mark the kit a redraw that needs the client's approval. `check_kit.py` fails any master SVG that breaks this rule.
+The master logo is vector: filled shapes only (paths, or rect, circle, ellipse and polygon), no embedded raster image, no live text, no strokes. A raster image is never the master. When only a small raster logo exists, redraw it as paths in `layers.json` and mark the kit a redraw that needs the client's approval. `check_kit.py` fails any master SVG that breaks this rule.
 
 ## Where it runs, who approves, what comes next
 
@@ -69,4 +69,4 @@ Generalized from the MACS Digital Media kit builder written on 2026-12-08, with 
 
 ## Check
 
-`check_kit.py OUT_DIR brand.json` writes `OUT_DIR/kit-check.md`. Its first line is `pass`, `hold: <reason>` or `fail: <reasons>`; it also records the time, this repository's commit and short hashes of `brand.json` and the `layers.json` beside it. It fails when a master SVG holds anything but filled paths, a required file is missing or the wrong size, a contrast pair is under 4.5:1, a typeface has no licence or source, or `logo_source` is missing. A `pass` is stale when either input no longer matches its recorded hash: run the check again. The first line is `pass` only when every file passes and `logo_source.approved_by` names who approved the logo. When the files pass but nobody has approved the logo yet, it reads `hold: files pass; the logo has no approved_by yet` and the kit may not be used. A builder never fills in `approved_by` for itself.
+`check_kit.py OUT_DIR brand.json` writes `OUT_DIR/kit-check.md`. Its first line is `pass`, `hold: <reason>` or `fail: <reasons>`; it also records the time, this repository's commit and short hashes of `brand.json` and the `layers.json` beside it. It fails when a master SVG holds anything but filled shapes, a required file is missing or the wrong size, a contrast pair is under 4.5:1, a typeface has no licence or source, or `logo_source` is missing. A `pass` is stale when either input no longer matches its recorded hash: run the check again. The first line is `pass` only when every file passes and `logo_source.approved_by` names who approved the logo. When the files pass but nobody has approved the logo yet, it reads `hold: files pass; the logo has no approved_by yet` and the kit may not be used. A builder never fills in `approved_by` for itself.
