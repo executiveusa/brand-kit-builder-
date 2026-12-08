@@ -27,7 +27,7 @@ When the only logo is a raster file (a PNG, a JPG or a screenshot):
 2. Set `logo_source` in `brand.json` to `{"kind": "redraw", "note": "<what it was redrawn from>"}` and leave `approved_by` out until the brand owner approves it.
 3. Build and check the kit. Its first line reads `hold:` while the logo is unapproved, and the kit may not be used until the brand's owner has compared the redraw with the original and `approved_by` names them.
 
-A logo drawn new for this brand uses `"kind": "original"`. Either kind needs `approved_by` before the check reads `pass`.
+`"kind": "original"` means vector artwork that was never a raster: the brand's existing vector logo, or a mark drawn new as vector for this brand. `"kind": "redraw"` means it was traced from a raster file. Either kind needs `approved_by` before the check reads `pass`.
 
 ## Process
 
@@ -39,7 +39,7 @@ python3 kits/launch-kit/build_launch_kit.py brand.json layers.json OUT_DIR
 python3 kits/launch-kit/check_kit.py OUT_DIR brand.json
 ```
 
-Python 3.10 or newer. Try it on the fixture in `example/` (a test shape, not a design).
+Python 3.10 or newer. Try it on the fixture in `example/` (a test shape, not a design). Its `logo_source` has no `approved_by`, so its check reads `hold:`; never copy an approval from anywhere.
 
 ## Inputs
 

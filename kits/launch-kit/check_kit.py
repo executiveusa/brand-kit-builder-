@@ -7,7 +7,7 @@ Fails when:
     an <image>, <text>, <use>, <foreignObject>, an embedded data: URI, or a stroke;
   - a required file is missing (every lockup in every colour variant as SVG, PDF and PNG at
     each png_widths, plus icons, colour, type, social and ad files), or a PNG is the wrong size;
-  - brand.json does not say whether the logo is the client's original or a redraw;
+  - brand.json does not say whether the logo is original vector artwork or a redraw of a raster;
   - a contrast pair in brand.json is below 4.5:1;
   - a typeface in brand.json has no licence or no source.
 The first line of kit-check.md is `pass`, `hold: <reason>` (files pass, logo not yet approved) or `fail: <reasons>`. Exit code 0 for pass or hold, 1 for fail.
@@ -47,6 +47,8 @@ REQUIRED = {
     '05_favicon-app-icons/favicon.ico': None, '05_favicon-app-icons/favicon.svg': None,
     '05_favicon-app-icons/apple-touch-icon.png': (180, 180), '05_favicon-app-icons/android-chrome-192x192.png': (192, 192),
     '05_favicon-app-icons/android-chrome-512x512.png': (512, 512), '05_favicon-app-icons/maskable-icon-512x512.png': (512, 512),
+    '05_favicon-app-icons/app-icon-1024x1024.png': (1024, 1024),
+    '05_favicon-app-icons/favicon-16x16.png': (16, 16), '05_favicon-app-icons/favicon-32x32.png': (32, 32), '05_favicon-app-icons/favicon-48x48.png': (48, 48),
     '05_favicon-app-icons/site.webmanifest': None, '05_favicon-app-icons/head-snippet.html': None,
     f'06_colour/{slug}-colours.css': None, f'06_colour/{slug}-colours.json': None, f'06_colour/{slug}-colours.ase': None,
     '07_typography/fonts.json': None,
