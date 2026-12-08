@@ -11,6 +11,7 @@ Only G4-approved validation output plus the approved brand manifest and tokens.
 - design tokens: color, type, spacing and motion
 - living style guide
 - social/template assets defined by scope
+- launch pack (icons, social images, Meta and Google ad cards) built by `kits/launch-kit/`, whose checker also enforces the vector master logo
 - developer handoff: implementation notes, CSS/JSON tokens, responsive rules
 - provenance/rights receipt
 - version and rollback/recovery notes

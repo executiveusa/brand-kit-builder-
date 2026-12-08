@@ -24,6 +24,7 @@ This repository is the **design office** for The Pauli Effect. It turns briefs a
 | Pre-validation design review | `studio/_system/skills/design-guardian/SKILL.md` |
 | Independent review / proof | project `30_validate/` + `studio/_system/guardians/GUARDIANS.md` + `gauntlet` + `design-proof` |
 | Brand book / social / asset pack / handoff | project `40_deliver/` + `design-delivery` |
+| Launch kit: vector logo files, icons, social and Meta/Google ad cards, with its checker | `kits/launch-kit/README.md` |
 | Publishing / productization | project `50_publish/` + `studio/_shared/publish/PAULIS_PLACE.md` |
 | Factory roles | `studio/_system/contracts/FACTORY.md` |
 | Model routing | `studio/_system/routing/AUTO_ROUTER.md` |
