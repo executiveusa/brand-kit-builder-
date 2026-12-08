@@ -12,7 +12,7 @@ The master logo is vector: filled paths only, no embedded raster image, no live 
 
 | | In a vibe-engineering W5 run | In this studio |
 | --- | --- | --- |
-| Inputs | `{run}/05_brand-kit/brand.json` and `{run}/05_brand-kit/layers.json` | `studio/projects/<tenant>/<project>/40_deliver/launch-kit/brand.json` and `layers.json`, once gate G4 has passed |
+| Inputs (`{run}` is defined in vibe-engineering `skills/workflows/w5-web-design/_shared/runs.md`) | `{run}/05_brand-kit/brand.json` and `{run}/05_brand-kit/layers.json` | `studio/projects/<tenant>/<project>/40_deliver/launch-kit/brand.json` and `layers.json`, once gate G4 has passed |
 | `OUT_DIR` | `{run}/05_brand-kit/kit/` | `studio/projects/<tenant>/<project>/40_deliver/launch-kit/kit/` |
 | Who approves the logo | The brand's owner (the client, for client work), recorded in `logo_source.approved_by` | The client, recorded in `logo_source.approved_by` |
 | Next step | W5 stage 06 finishes the ad cards inside the build | `50_publish` packages the kit for the client |
@@ -24,12 +24,14 @@ The builder never approves its own kit: `check_kit.py` checks the files, and a p
 When the only logo is a raster file (a PNG, a JPG or a screenshot):
 
 1. Trace it into filled paths, one path per colour role, in `layers.json`. Keep the source file and the trace side by side for comparison.
-2. Set `logo_source` in `brand.json` to `{"kind": "redraw", "note": "<what it was redrawn from>"}` and leave `approved_by` out.
-3. Build and check the kit. The check passes on files but notes that the logo is not yet approved, and the kit may not be used until the brand's owner has compared the redraw with the original and `approved_by` names them.
+2. Set `logo_source` in `brand.json` to `{"kind": "redraw", "note": "<what it was redrawn from>"}` and leave `approved_by` out until the brand owner approves it.
+3. Build and check the kit. Its first line reads `hold:` while the logo is unapproved, and the kit may not be used until the brand's owner has compared the redraw with the original and `approved_by` names them.
 
-A logo drawn new for this brand uses `"kind": "original"`.
+A logo drawn new for this brand uses `"kind": "original"`. Either kind needs `approved_by` before the check reads `pass`.
 
-## Run it
+## Process
+
+Follow the redraw steps above when the only logo is a raster file, then run:
 
 ```bash
 python3 -m pip install -r kits/launch-kit/requirements.txt
@@ -67,4 +69,4 @@ Generalized from the MACS Digital Media kit builder written on 2026-12-08, with 
 
 ## Check
 
-`check_kit.py OUT_DIR brand.json` writes `OUT_DIR/kit-check.md`. Its first line is `pass` or `fail: <reasons>`; it also records the time, this repository's commit and short hashes of `brand.json` and the `layers.json` beside it. It fails when a master SVG holds anything but filled paths, a required file is missing or the wrong size, a contrast pair is under 4.5:1, a typeface has no licence or source, or `logo_source` is missing. A `pass` is stale when either input no longer matches its recorded hash: run the check again. A `pass` covers the files only. For a redraw without `approved_by` the first line reads `pass: files only; the logo is a redraw nobody has approved yet`, and the kit may not be used.
+`check_kit.py OUT_DIR brand.json` writes `OUT_DIR/kit-check.md`. Its first line is `pass`, `hold: <reason>` or `fail: <reasons>`; it also records the time, this repository's commit and short hashes of `brand.json` and the `layers.json` beside it. It fails when a master SVG holds anything but filled paths, a required file is missing or the wrong size, a contrast pair is under 4.5:1, a typeface has no licence or source, or `logo_source` is missing. A `pass` is stale when either input no longer matches its recorded hash: run the check again. The first line is `pass` only when every file passes and `logo_source.approved_by` names who approved the logo. When the files pass but nobody has approved the logo yet, it reads `hold: files pass; the logo has no approved_by yet` and the kit may not be used. A builder never fills in `approved_by` for itself.

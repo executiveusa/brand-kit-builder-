@@ -10,7 +10,7 @@ Fails when:
   - brand.json does not say whether the logo is the client's original or a redraw;
   - a contrast pair in brand.json is below 4.5:1;
   - a typeface in brand.json has no licence or no source.
-The first line of kit-check.md is `pass` or `fail: <reasons>`. Exit code 0 or 1.
+The first line of kit-check.md is `pass`, `hold: <reason>` (files pass, logo not yet approved) or `fail: <reasons>`. Exit code 0 for pass or hold, 1 for fail.
 Standard library plus Pillow.
 """
 import glob, json, os, re, subprocess, sys, datetime
@@ -99,8 +99,8 @@ if not cfg.get('contrast_pairs'):
 src = cfg.get('logo_source') or {}
 if src.get('kind') not in ('original', 'redraw'):
     fails.append('brand.json logo_source.kind must be "original" or "redraw"')
-elif src['kind'] == 'redraw' and not src.get('approved_by'):
-    notes.append('logo is a redraw and is NOT yet approved by the brand owner: it may not be used until it is')
+elif not src.get('approved_by'):
+    notes.append(f'logo ({src["kind"]}) has no approved_by yet: the kit may not be used until the brand owner approves it')
 else:
     notes.append(f'logo source: {src["kind"]}' + (f', approved by {src["approved_by"]}' if src.get('approved_by') else ''))
 
@@ -122,8 +122,8 @@ def _sha(path):
         return 'missing'
 CFG_DIR = os.path.dirname(os.path.abspath(sys.argv[2]))
 inputs_line = f'Inputs: brand.json sha256 {_sha(sys.argv[2])}, layers.json sha256 {_sha(os.path.join(CFG_DIR, "layers.json"))}.'
-unapproved = src.get('kind') == 'redraw' and not src.get('approved_by')
-first = ('pass: files only; the logo is a redraw nobody has approved yet' if unapproved else 'pass') if not fails else 'fail: ' + '; '.join(fails[:5]) + (f' (+{len(fails) - 5} more)' if len(fails) > 5 else '')
+unapproved = not src.get('approved_by')
+first = ('hold: files pass; the logo has no approved_by yet' if unapproved else 'pass') if not fails else 'fail: ' + '; '.join(fails[:5]) + (f' (+{len(fails) - 5} more)' if len(fails) > 5 else '')
 body = [first, '', f'Checked {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")} by kits/launch-kit/check_kit.py at brand-kit-builder- commit {sha}.', inputs_line, '']
 body += [f'- FAIL: {x}' for x in fails] + [f'- ok: {x}' for x in notes]
 open(os.path.join(KIT, 'kit-check.md'), 'w', encoding='utf-8').write('\n'.join(body) + '\n')

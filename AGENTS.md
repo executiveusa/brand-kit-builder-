@@ -3,6 +3,8 @@
 This repository is the **design office** for The Pauli Effect. It turns briefs and source material into governed brand intelligence, design systems, visual assets, campaigns, product mockups, and delivery packages.
 
 ## Cold start — mandatory
+Exception: an agent running stage 05 of the vibe design workflow in executiveusa/vibe-engineering goes straight to `kits/launch-kit/README.md`; that run's own stages stand in for the studio cold start.
+
 1. Read `CONTEXT.md`.
 2. Read `studio/CONTEXT.md`.
 3. Read `studio/_system/contracts/ICM.md`.
