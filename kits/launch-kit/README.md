@@ -31,7 +31,7 @@ When the only logo is a raster file (a PNG, a JPG or a screenshot):
 
 ## Process
 
-Follow the redraw steps above when the only logo is a raster file, then run:
+Follow the redraw steps above when the only logo is a raster file. Then, from the root of this repository on branch `launch-kit` (or `main` once it has merged), with `brand.json` and `layers.json` in the same folder, run:
 
 ```bash
 python3 -m pip install -r kits/launch-kit/requirements.txt
